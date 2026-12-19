@@ -2,47 +2,61 @@
 version: "3"
 
 services:
-
   db:
-    container_name: db
-    build: ./database/
+    image: shaikriyaz1/pyapp:db_image
+    deploy:
+      replicas: 1
     ports:
       - "3306:3306"
     networks:
-      - mynet
+      - mynetwork
 
   auth:
-    container_name: auth_service
-    build: ./auth/
+    image: shaikriyaz1/pyapp:auth_image
+    deploy:
+      replicas: 1
     ports:
       - "5001:5001"
+    depends_on:
+      - db
     networks:
-      - mynet
+      - mynetwork
 
   books:
-    container_name: book_service
-    build: ./book/
+    image: shaikriyaz1/pyapp:book_image
+    deploy:
+      replicas: 1
     ports:
       - "5002:5002"
+    depends_on:
+      - db
     networks:
-      - mynet
+      - mynetwork
 
   borrow:
-    container_name: borrow_service
-    build: ./borrow/
+    image: shaikriyaz1/pyapp:borrow_image
+    deploy:
+      replicas: 1
     ports:
       - "5003:5003"
+    depends_on:
+      - db
     networks:
-      - mynet
+      - mynetwork
 
   frontend:
-    container_name: frontend
-    build: ./
+    image: shaikriyaz1/pyapp:frontend
+    deploy:
+      replicas: 1
     ports:
       - "5000:5000"
+    depends_on:
+      - auth
+      - books
+      - borrow
     networks:
-      - mynet
+      - mynetwork
 
 networks:
-  mynet:
+  mynetwork:
     driver: overlay
