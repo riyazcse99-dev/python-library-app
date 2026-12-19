@@ -11,7 +11,7 @@ services:
     networks:
       - mynetwork
 
-  auth:
+  auth_service:
     image: shaikriyaz1/pyapp:auth_image
     deploy:
       replicas: 1
@@ -22,7 +22,7 @@ services:
     networks:
       - mynetwork
 
-  books:
+  book_service:
     image: shaikriyaz1/pyapp:book_image
     deploy:
       replicas: 1
@@ -33,7 +33,7 @@ services:
     networks:
       - mynetwork
 
-  borrow:
+  borrow_service:
     image: shaikriyaz1/pyapp:borrow_image
     deploy:
       replicas: 1
